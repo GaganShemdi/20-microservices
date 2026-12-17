@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -24,17 +25,17 @@ public class EmployeeWEBCController {
     private final WebClient webClient;
     private static final String URL = "/employeereactsql/employees";
     
-    @Autowired
-    DiscoveryClient ds;
+//    @Autowired
+//    DiscoveryClient ds;
 
   
-    public EmployeeWEBCController() {
+    public EmployeeWEBCController(@LoadBalanced WebClient.Builder webClientBuilder) {
 
-    	List<ServiceInstance> ll = ds.getInstances("EMPLOYEEREACTSQL");
-    	ServiceInstance ss = ll.get(0);
+//    	List<ServiceInstance> ll = ds.getInstances("EMPLOYEEREACTSQL");
+//    	ServiceInstance ss = ll.get(0);
     	
         this.webClient = WebClient.builder()
-                .baseUrl(ss.getUri().toString())
+                .baseUrl("http://EMPLOYEEREACTSQL")
                 .build();
     }
 
